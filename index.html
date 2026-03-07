@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>天命编织者 - 原型</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <h1 class="title">天命编织者 (原型)</h1>
+    <button id="startBtn" class="big">开始游戏</button>
+    <p class="note">演示：上帝视角挂机世界、机缘、自动战斗、天道干预</p>
+  </div>
+
+  <div id="game" class="screen hidden">
+    <div id="topbar">
+      <div>天道点数: <span id="fatePoints">0</span></div>
+      <div>游戏日: <span id="gameDay">0</span></div>
+      <div>速度:
+        <button class="speed" data-speed="1">1x</button>
+        <button class="speed" data-speed="2">2x</button>
+        <button class="speed" data-speed="5">5x</button>
+        <button class="speed" data-speed="10">10x</button>
+      </div>
+      <div><button id="pauseBtn">暂停</button></div>
+    </div>
+
+    <div id="main">
+      <div id="left">
+        <h3>主角列表</h3>
+        <div id="characters"></div>
+        <div class="actions">
+          <button id="spawnBtn">生成随机主角</button>
+        </div>
+      </div>
+
+      <div id="center">
+        <canvas id="world" width="640" height="360"></canvas>
+      </div>
+
+      <div id="right">
+        <h3>事件日志</h3>
+        <div id="log"></div>
+
+        <h3>干预</h3>
+        <div id="intervene">
+          <button id="grantChance">投放白色机缘 (10点)</button>
+          <button id="forceFeed">促进吞噬 (50点)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="detailPanel" class="panel hidden">
+      <button id="closeDetail">关闭</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
